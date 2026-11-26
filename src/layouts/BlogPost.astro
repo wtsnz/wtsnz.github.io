@@ -29,10 +29,14 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 					overflow-y: hidden;
 					padding: 0.25rem 0;
 				}
+
+				:global(:root.dark) article :global(.prose figure figcaption) {
+					color: #94a3b8 !important;
+				}
 			</style>
 		</head>
 
-	<body>
+	<body class="min-h-screen bg-white text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100">
 		<Header />
 		<main>
 			<article>
@@ -41,7 +45,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				</div>
 				<div class="container mx-auto px-4 py-8 lg:max-w-2xl max-w-2xl">
 					<div class="text-center pb-8">
-						<div class="date">
+						<div class="date text-sm text-gray-500 dark:text-gray-400">
 							<FormattedDate date={pubDate} />
 							{
 								updatedDate && (
@@ -51,9 +55,9 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 								)
 							}
 						</div>
-						<h1 class="text-4xl font-semibold leading-relaxed text-gray-900">{title}</h1>
+						<h1 class="text-4xl font-semibold leading-relaxed text-gray-900 dark:text-white">{title}</h1>
 					</div>
-					<div class="prose">
+					<div class="prose prose-gray dark:prose-invert">
 						<slot />
 					</div>
 				</div>

@@ -17,6 +17,28 @@ const { title, description, image = '/blog-placeholder-1.jpg' } = Astro.props;
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<script is:inline>
+  (() => {
+    const key = "wtsnz-theme";
+    const root = document.documentElement;
+    const systemTheme = () =>
+      window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+
+    let storedTheme;
+    try {
+      storedTheme = window.localStorage.getItem(key);
+    } catch {
+      storedTheme = null;
+    }
+
+    const theme = storedTheme === "light" || storedTheme === "dark" ? storedTheme : systemTheme();
+    root.classList.toggle("dark", theme === "dark");
+    root.dataset.theme = theme;
+    root.dataset.themePreference = storedTheme === "light" || storedTheme === "dark" ? storedTheme : "system";
+    root.style.colorScheme = theme;
+  })();
+</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="generator" content={Astro.generator} />
 

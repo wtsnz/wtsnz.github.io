@@ -1,5 +1,6 @@
 ---
 import HeaderLink from "./HeaderLink.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 
 const links = [
   { path: "/blog", label: "Blog" },
@@ -7,17 +8,17 @@ const links = [
 ];
 ---
 
-<header class="container mx-auto px-4 py-8 lg:max-w-2xl max-w-2xl">
-  <nav class="flex justify-between items-center">
-    <a href="/"> Will Townsend</a>
+<header class="container mx-auto px-4 py-8 text-gray-900 dark:text-gray-100 lg:max-w-2xl max-w-2xl">
+  <nav class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <a class="font-medium hover:text-orange-500" href="/"> Will Townsend</a>
 
-    <div class="flex items-center">
+    <div class="flex w-full items-center justify-between gap-1 sm:w-auto sm:justify-end">
       {
         links.map(({ path, label }) => (
           <HeaderLink href={path}>{label}</HeaderLink>
         ))
       }
+      <ThemeToggle />
     </div>
   </nav>
 </header>
-

@@ -1,2 +1,31 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+#casmir-core-widget > div label,
+#casmir-force-widget > div label {
+  color: #334155;
+}
+
+:root.dark #casmir-core-widget > div label,
+:root.dark #casmir-force-widget > div label {
+  color: #cbd5e1 !important;
+}
+
+:root.dark #casmir-core-widget > div output,
+:root.dark #casmir-force-widget > div output {
+  color: #e5e7eb !important;
+}
+
+:root.dark #casmir-core-widget > div > div[style*="color: #64748b"],
+:root.dark #casmir-force-widget > div > div[style*="color: #64748b"] {
+  color: #94a3b8 !important;
+}

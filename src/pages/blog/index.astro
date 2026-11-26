@@ -21,17 +21,17 @@ const posts = (await loadAndFormatListedCollection("blog"))
   <head>
     <BaseHead title={"Blog | " + SITE_TITLE} description={SITE_DESCRIPTION} />
   </head>
-  <body>
+  <body class="min-h-screen bg-white text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100">
     <Header />
     <main>
       <section class="container mx-auto px-4 py-8 lg:max-w-2xl max-w-2xl">
         <div class="space-y-2 pt-6 pb-8 md:space-y-5">
           <h1
-            class="text-xl font-extrabold leading-9 tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-xl md:leading-14"
+            class="text-xl font-extrabold leading-9 tracking-tight text-gray-900 dark:text-white sm:text-4xl sm:leading-10 md:text-xl md:leading-14"
           >
             Blog
           </h1>
-          <p class="text-lg leading-7 text-gray-900">
+          <p class="text-lg leading-7 text-gray-700 dark:text-gray-300">
             I like to sporadically write the occasional thing on my blog.
             Here&apos;s my latest posts.
           </p>
@@ -40,10 +40,10 @@ const posts = (await loadAndFormatListedCollection("blog"))
           posts.map((post) => (
             <a
               href={`/${post.computedSlug}`}
-              class="-mx-4 flex px-4 py-2 font-medium hover:bg-orange-50 hover:text-orange-400 md:rounded-md"
+              class="-mx-4 flex px-4 py-2 font-medium text-gray-900 hover:bg-orange-50 hover:text-orange-500 dark:text-gray-100 dark:hover:bg-gray-900 dark:hover:text-orange-300 md:rounded-md"
             >
               <div class="flex-1">{post.data.title}</div>
-              <div class="text-gray-600">
+              <div class="text-gray-600 dark:text-gray-400">
                 <small>
                   <FormattedDate date={post.data.pubDate} />
                 </small>
@@ -54,7 +54,7 @@ const posts = (await loadAndFormatListedCollection("blog"))
       </section>
 
       <section class="container mx-auto px-4 py-8 lg:max-w-2xl max-w-2xl">
-        <div class="space-y-2 pt-6 pb-8 md:space-y-5 prose">
+        <div class="space-y-2 pt-6 pb-8 md:space-y-5 prose prose-gray dark:prose-invert">
           <h1>Personal Projects</h1>
 
           <p>
@@ -107,7 +107,7 @@ const posts = (await loadAndFormatListedCollection("blog"))
       </section>
 
       <section class="container mx-auto px-4 py-8 lg:max-w-2xl max-w-2xl">
-        <div class="space-y-2 pt-6 pb-8 md:space-y-5 prose">
+        <div class="space-y-2 pt-6 pb-8 md:space-y-5 prose prose-gray dark:prose-invert">
           <h2>Work</h2>
 
           <p>
