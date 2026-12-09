@@ -1,0 +1,112 @@
+---
+title: "All Apps on the App Store are now Open Source"
+description: "Release notes died years ago. With a decrypted IPA and an LLM, you can write your own."
+pubDate: 2026-11-25 10:00:00
+categories: ios
+draft: false
+listed: false
+---
+
+Every app on the App Store is open source now.
+
+Okay, not quite.. Nobody's going to hand you their Xcode project willingly. But you can get much closer than you'd think, with it being easier that you'd expect.
+
+## I used to read release notes for fun
+
+In the early days of the App Store, opening the Updates tab was always fun to do. There'd be a stack of apps waiting and every one of them had something to say with a bit of personality. New features, a list of fixed bugs, sometimes a thank you to whoever emailed in about a crash. Indie developers wrote them like letters, and back then it was a way to tell which developers cared.
+
+It also was a time when it felt like Apple cared too. Every update went through review, review was slow and strict (much longer than today! - multiple weeks, unless you knew someone), and release notes that didn't match the update could often get you rejected. 
+
+## Then the release train arrived
+
+Later, big apps started shipping on a fixed schedule. Pushing a new update each week or two, whatever was ready went out the door, often behind _grey-area_ feature switches. Facebook was the famous one, and its notes turned into a paragraph that more or less said we update the app all the time, so just trust us. TechCrunch [wrote a whole post about it](https://techcrunch.com/2015/09/04/app-release-notes-are-getting-stupid/) called "App Release Notes Are Getting Stupid".
+
+This practice caught on. Good release notes take time to write and with nobody on the team to own them, the kinda fell by the wayside. And with half the features are hiding behind flags and A/B tests anyway, who even knows what "this version" contains. "Bug fixes and performance improvements" became the default.
+
+Here's my scientifically rigorous chart of how much release notes have told us over the years.
+
+<figure id="release-notes-chart" style="margin: 2rem 0;">
+  <svg viewBox="0 0 680 380" role="img" aria-labelledby="rn-chart-title" style="display: block; width: 100%; height: auto; color: inherit;">
+    <title id="rn-chart-title">A made-up line chart of how much App Store release notes tell you, from 2008 to 2026. It starts high, crashes around 2014 when apps move to release trains, stays flat near zero through 2025, then shoots back up in 2026.</title>
+    <line x1="60" y1="300" x2="650" y2="300" stroke="currentColor" stroke-opacity="0.5" />
+    <line x1="60" y1="40" x2="60" y2="300" stroke="currentColor" stroke-opacity="0.5" />
+    <text x="60" y="322" fill="currentColor" fill-opacity="0.6" font-size="12" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">2008</text>
+    <text x="191" y="322" fill="currentColor" fill-opacity="0.6" font-size="12" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">2012</text>
+    <text x="322" y="322" fill="currentColor" fill-opacity="0.6" font-size="12" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">2016</text>
+    <text x="453" y="322" fill="currentColor" fill-opacity="0.6" font-size="12" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">2020</text>
+    <text x="584" y="322" fill="currentColor" fill-opacity="0.6" font-size="12" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">2024</text>
+    <text transform="translate(30 170) rotate(-90)" fill="currentColor" fill-opacity="0.75" font-size="13" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">What the notes tell you</text>
+    <text x="355" y="355" fill="currentColor" fill-opacity="0.75" font-size="13" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">Data: vibes</text>
+    <polyline fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"
+      points="60,80 126,62 191,72 224,115 257,205 289,262 322,280 388,276 421,286 519,290 600,292 625,292 650,48" />
+    <circle cx="257" cy="205" r="4" fill="#c2410c" />
+    <text x="266" y="196" fill="currentColor" font-size="12" font-family="ui-sans-serif, system-ui, sans-serif">The release train arrives</text>
+    <circle cx="388" cy="276" r="4" fill="#c2410c" />
+    <text x="388" y="258" fill="currentColor" font-size="12" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">Apple adds a rule. Nobody notices.</text>
+    <circle cx="650" cy="48" r="4" fill="#c2410c" />
+    <text x="640" y="40" fill="currentColor" font-size="12" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif">LLMs start reading the binary</text>
+  </svg>
+</figure>
+
+That rule is real, too. [Guideline 2.3.12](https://developer.apple.com/app-store/review/guidelines/), added in 2018, says apps have to clearly describe new features and product changes in their What's New text. Small bug fixes can get away with a generic line. Bigger changes should be listed.
+
+Go and check out your updates screen and tell me how that's going.
+
+## In 2013 this needed a jailbreak
+
+I wrote a post in 2013 called [Decrypting iOS Applications](/2013/decrypting-ios-applications) explaining how to jailbreak your phone, download the app, decrypt it with Clutch, then run `class-dump-z` and `strings` over the binary to see what was inside. I loved it. It's how I learned how a lot of apps were put together. It was a great way to get a peek into how other teams built their apps.
+
+Jailbreaking was always the hard part, and it's gotten substatially more annoying since back then. You'd need a jailbroken device because Apps on the App Store are encrypted with FairPlay - Apple's DRM. And to run them through class dump you need an decrypted dump of the app, from your devices ram, after they'd been decrypted and loaded by your phone during launch.
+
+## All it takes today is four tools and a bash script
+
+Today, there's been a bunch of new tools released that negates the requirement of a jailbroken ios device. You can do it all on your computer. You don't even need a macos after initial setup..
+
+[ipatool](https://github.com/majd/ipatool) talks to the App Store as you. It can list every version an app has ever shipped and download whichever one you ask for. The app I've been poking at has 182 versions going back to January 2024, and every one of them is still sitting there waiting to be downloaded.
+
+[unfairplay](https://github.com/DrWhax/unfairplay) You sign in to the Mac App Store, install any iPhone app on your Mac and open it once. unfairplay recovers what it needs from your Mac's FairPlay state, and from then on it can decrypt other IPAs downloaded with the same Apple Account.
+
+[ipsw](https://github.com/blacktop/ipsw) is blacktop's Swiss Army knife for Apple binaries. `ipsw swift-dump` pulls out every Swift type, field, enum case and protocol, and `ipsw class-dump` does the same for Objective-C. It's `class-dump-z` all grown up.
+
+The fourth tool is git. Each version of the app gets dumped into a folder of text files, then committed and tagged. Swift types, strings, entitlements, linked frameworks, plists, asset names. After that you can `git diff` any two versions and hand the result to an LLM, with instructions to write the release notes an engineer would want.
+
+Chain these tools together and you can create a workflow as follows:
+
+```
+ipatool list-versions    is there a new version?
+ipatool download         grab the encrypted .ipa
+unfairplay decrypt       decrypt it on your Mac
+ipsw swift-dump          turn the binary into text files
+git commit, git tag      one snapshot per version
+git diff | claude -p     so what did they actually ship?
+```
+
+## What's sitting in there
+
+I tested all this on one of my apps. And yes, I'm guilty of having worked on a team where we published updates with some version of "bug fixes and improvements". And was quite shocked how much of an app you can just read once the encryption is off, and putting the diffs through an LLM.
+
+Start with the strings. The Swift compiler inlines anything under about 15 bytes, so short strings never make it into the dump, but everything longer is there as plain text. That includes the copy for screens you can't reach yet. Features that ship behind a feature flag weeks before they launch, and while the flag hides the screen, the text is still in the binary. The name of the new feature, its onboarding copy and its error messages are all sitting there before anyone's announced it.
+
+New types show up with their names intact. So do new fields on old types and new cases on old enums. Function names are patchier, because a release build strips most of the Swift ones, but Objective-C keeps every selector and a new method is a new line in the diff either way. You can read behaviour off this more often than you'd expect. When an enum that decodes server responses grows an `unknown` case, the app has just learned to shrug at values it doesn't recognise, and the backend is about to start sending some.
+
+Analytics events are my favourite, because they're a feature list the team wrote for itself. Nobody adds `checkout_didTapApplePay` for a button that doesn't exist. Entitlements and associated domains show when the app picks up a new web property or a capability it didn't have last week.
+
+Then there's the domain model. `ipsw swift-dump` hands you every struct with its fields and their types, and every enum with its cases. Picture a `Booking` with a `status`, a `guestCount` and an optional `cancelledAt`, and a status enum with one case nobody's mentioned in public.
+
+The API client goes the same way. Any path long enough to dodge the 15 byte rule is in the strings. The request and response types are in the type dump, and since most Swift apps decode JSON straight into `Codable` structs, the field names are more or less the JSON keys. Put the two side by side and you've got a decent sketch of the backend.
+
+Secrets haven't gone anywhere either. In the [2013 post](/2013/decrypting-ios-applications) I mentioned that the strings usually included the path to the project on the machine that built it, and sometimes a hardcoded API key. If one is compiled into the app, it's still in the strings, right next to the button labels.
+
+Put the types, copy, API shapes, asset names and analytics events together and you've got most of a spec. The logic in between is missing, sure, but filling that in is what these models do all day. If you were willing to spend enough tokens, a one-for-one rebuild of somebody else's app is on the table now. I don't love that, and I doubt many teams shipping apps have thought about it.
+
+After all, you have the decrypted machine code - you can reverse it with enough tokens.
+
+## So is it really open source?
+
+No, I'm just joking. But kinda. You should prolly treat any code you ship to App Stores as public though. Once you've got decrypted machine code, that is just a language.. and LLMs are great at understanding language. With enough tokens you can quite easily go from machine code back to human readable code.
+
+## A note to app developers
+
+Your binary is your release notes now - anyone curious enough can read the binary diff.
+
+We're in a new era where software truly is soft. What a crazy time. 
